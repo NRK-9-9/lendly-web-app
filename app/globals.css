@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Light theme variables */
+    --background: #f8fafc;
+    --card: #ffffff;
+    --foreground: #0f172a;
+    --muted: #64748b;
+    --accent: #7c3aed; /* purple */
+    --outline: #2563eb; /* blue for outlines */
+  }
+
+  [data-theme="dark"] {
+    /* Dark theme variables (whole screen dark, white text, purple accents, blue outlines) */
+    --background: #0b0f16; /* very dark background */
+    --card: #071126; /* card background in dark */
+    --foreground: #ffffff; /* primary text becomes white */
+    --muted: #94a3b8;
+    --accent: #7c3aed; /* keep accents purple */
+    --outline: #2563eb; /* blue outlines */
+  }
+}
+
+@layer components {
+  .card {
+    background: var(--card);
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(8, 15, 26, 0.06);
+    color: var(--foreground);
+  }
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+      padding: 0.5rem 1rem;
+      border-radius: 0.5rem;
+      display: inline-block;
+    }
+    .accent-text {
+      color: var(--accent);
+    }
+}
+
+@layer utilities {
+  .text-muted-foreground {
+    color: var(--muted);
+  }
+    /* focus outlines using the outline variable */
+    :focus-visible {
+      outline: 2px solid var(--outline);
+      outline-offset: 2px;
+    }
+    a {
+      color: var(--accent);
+    }
+}

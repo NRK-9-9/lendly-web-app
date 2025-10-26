@@ -1,0 +1,12 @@
+<svg width="728" height="90" viewBox="0 0 728 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="728" height="90" rx="8" fill="#F8FAFC" />
+  <g transform="translate(16,12)">
+    <rect x="0" y="0" width="160" height="66" rx="8" fill="#FFFFFF" stroke="#E6EEF8" />
+    <g transform="translate(190,8)">
+      <text x="0" y="0" fill="#0F172A" font-family="Segoe UI, Roboto, Arial" font-size="20" font-weight="700">Need it for the weekend?</text>
+      <text x="0" y="22" fill="#475569" font-family="Segoe UI, Roboto, Arial" font-size="13">Rent from neighbors — affordable & fast</text>
+    </g>
+    <rect x="560" y="12" width="120" height="40" rx="8" fill="#10B981" />
+    <text x="620" y="38" fill="#FFFFFF" font-family="Segoe UI, Roboto, Arial" font-size="14" font-weight="600" text-anchor="middle">Search</text>
+  </g>
+</svg>
