@@ -1,6 +1,6 @@
 'use client';
 import React, { useEffect, useState } from 'react';
-import { auth } from '../lib/firebase';
+import { auth } from '@/lib/firebase/firebase';
 import {
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
@@ -11,7 +11,7 @@ import {
   ConfirmationResult
 } from 'firebase/auth';
 import { doc, setDoc, getDoc } from 'firebase/firestore';
-import { db } from '../lib/firebase';
+import { db } from '@/lib/firebase/firebase';
 import useStore from '../store/useStore';
 
 export default function AuthClient() {
@@ -86,14 +86,25 @@ export default function AuthClient() {
   // Phone OTP flows
   async function initRecaptcha() {
     if (typeof window === 'undefined') return;
-    if (!(window as any).recaptchaVerifier) {
-      // firebase typings may differ by version; cast to any to avoid TS signature issues
-      (window as any).recaptchaVerifier = new (RecaptchaVerifier as any)(
-        'recaptcha-container',
-        { size: 'invisible' },
-        auth
-      );
+    if (!auth) {
+      console.error('Firebase auth is not initialized before Recaptcha setup');
+      return null;
     }
+
+    if (!(window as any).recaptchaVerifier) {
+      try {
+        // firebase typings may differ by version; cast to any to avoid TS signature issues
+        (window as any).recaptchaVerifier = new (RecaptchaVerifier as any)(
+          'recaptcha-container',
+          { size: 'invisible' },
+          auth
+        );
+      } catch (e) {
+        console.error('Failed to initialize RecaptchaVerifier', e);
+        return null;
+      }
+    }
+
     return (window as any).recaptchaVerifier;
   }
 
@@ -101,6 +112,7 @@ export default function AuthClient() {
     e.preventDefault();
     try {
       const verifier = await initRecaptcha();
+      if (!verifier) return setMessage('Recaptcha initialization failed');
       const confirmationResult = await signInWithPhoneNumber(auth, phone, verifier);
       setConfirmation(confirmationResult as ConfirmationResult);
       setMessage('OTP sent');

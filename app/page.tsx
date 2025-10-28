@@ -1,3 +1,5 @@
+'use client';
+
 import Link from 'next/link';
 import React from 'react';
 
@@ -9,8 +11,8 @@ export default function Home() {
           <h1 className="text-3xl font-semibold">Lendly — Rent instead of buy</h1>
           <p className="mt-3 text-muted-foreground">Save money and reduce waste by borrowing from people nearby. List items in minutes, and request rentals with a few clicks.</p>
           <div className="mt-6 flex gap-4">
-            <Link href="/browse" className="btn-accent">Browse items</Link>
-            <Link href="/list" className="px-4 py-2 border rounded-lg">List your item</Link>
+            <Link href="/browse" className="btn-accent hover:opacity-90 transition-opacity">Browse items</Link>
+            <Link href="/list" className="px-4 py-2 border rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">List your item</Link>
           </div>
         </div>
         <div className="flex items-center justify-center">

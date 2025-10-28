@@ -37,6 +37,11 @@
       padding: 0.5rem 1rem;
       border-radius: 0.5rem;
       display: inline-block;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .btn-accent:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
     }
     .accent-text {
       color: var(--accent);

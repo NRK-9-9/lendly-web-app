@@ -1,7 +1,7 @@
 import { getStorage, ref, uploadBytes, getDownloadURL } from 'firebase/storage';
-import app from './firebase';
+import { app, storage as firebaseStorage } from './firebase/firebase';
 
-const storage = getStorage(app);
+const storage = firebaseStorage;
 
 export async function uploadImage(file: File, path = 'listings') {
   const filename = `${path}/${Date.now()}-${file.name}`;
